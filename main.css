@@ -1,0 +1,199 @@
+/* ---------- Fontes Locais ---------- */
+@font-face {
+  font-family: 'font1';
+  src: url('fonts/Share-TechMono.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'font2';
+  src: url('fonts/Exo2-Medium.otf') format('opentype');
+}
+
+/* ---------- Steam Colors ---------- */
+:root {
+  --steam-dark: #1b2838;
+  --steam-darker: #171a21;
+  --steam-green: #5ba32b;
+  --steam-light: #66c0f4;
+  --steam-grey: #c7d5e0;
+  --steam-card: #2a475e;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'font2', Arial, Helvetica, sans-serif;
+  background-color: var(--steam-dark);
+  color: var(--steam-grey);
+  line-height: 1.6;
+}
+
+/* ---------- Background Grid ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--steam-darker);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+header .container {
+  padding: 12px 0;
+}
+header h1 {
+  color: var(--steam-light);
+  font-family: 'font1';
+  font-size: 1.9rem;
+}
+
+/* ---------- Navigation ---------- */
+.nav-pills {
+  gap: 10px;
+}
+.nav-link {
+  color: var(--steam-grey) !important;
+  text-transform: uppercase;
+  padding: 6px 12px !important;
+}
+.nav-link.active,
+.nav-link:hover {
+  background-color: var(--steam-green) !important;
+  color: #fff !important;
+}
+
+/* ---------- Carousel (FIXED, NO STRETCH) ---------- */
+.carousel {
+  margin-top: 30px;
+}
+
+.carousel-item {
+  height: auto !important;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: auto !important;
+  object-fit: unset;
+}
+
+
+.carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,.5));
+  border-radius: 8px;
+}
+
+.carousel-indicators button {
+  background-color: var(--steam-light);
+}
+
+/* ---------- Frase ---------- */
+#line {
+  margin: 60px auto;
+  max-width: 800px;
+  padding: 20px;
+  font-family: 'font1';
+  text-align: center;
+  background: rgba(0,0,0,.25);
+  border-left: 4px solid var(--steam-green);
+  border-radius: 4px;
+}
+
+/* ---------- About ---------- */
+#about-us-text h1 {
+  font-family: 'font1';
+  color: var(--steam-light);
+}
+
+/* ---------- Categorias ---------- */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+.game-card img {
+  border-radius: 6px;
+  margin-bottom: 12px;
+  transition: .2s;
+}
+.game-card img:hover {
+  transform: scale(1.03);
+}
+.game-card h5 {
+  color: var(--steam-light);
+}
+
+/* ---------- Botões ---------- */
+.btn-custom {
+  background-color: var(--steam-green);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 3px;
+  border: none;
+  text-transform: uppercase;
+  transition: .2s;
+}
+.btn-custom:hover {
+  background-color: #78d34a;
+}
+
+/* ---------- Formulário ---------- */
+.contact-form {
+  background-color: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+}
+.contact-form .form-control {
+  background-color: var(--steam-card);
+  border: 1px solid rgba(255,255,255,.1);
+  color: white;
+}
+.contact-form .form-control:focus {
+  border-color: var(--steam-light);
+  box-shadow: 0 0 0 .2rem rgba(102,192,244,.25);
+}
+
+/* ---------- Social ---------- */
+.social-box {
+  background-color: rgba(0, 0, 0, .25);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+}
+.social-icon {
+  font-size: 4rem;
+  color: var(--steam-light);
+  transition: .2s;
+}
+.social-icon:hover {
+  transform: scale(1.15);
+  color: var(--steam-green);
+}
+.small-text {
+  font-size: .9rem;
+  opacity: .8;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+  .carousel-item {
+    aspect-ratio: 16 / 9;
+  }
+  #line {
+    margin: 30px 16px;
+  }
+}
